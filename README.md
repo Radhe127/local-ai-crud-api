@@ -100,6 +100,27 @@ journalctl --user -u local-ai-crud-api -f
 
 To keep user services running after logout on a server: `sudo loginctl enable-linger "$USER"`.
 
+## Screenshots
+
+1. **Ollama model list and a local Llama reply** (`/api/generate` with `llama3.2:1b`)  
+   ![Ollama list and model reply](screenshots/01-ollama-list-and-generate.png)
+
+2. **Swagger `/docs` with all endpoints and a successful `POST /notes` (201)**  
+   ![Swagger docs and successful request](screenshots/02-swagger-docs-and-request.png)
+
+3. **CRUD, `/ai/ask`, `/ai/history`, and proof that data survives a service restart**  
+   ![AI ask, history and persistence](screenshots/03-ai-ask-and-history.png)
+
+4. **`systemctl status` after `SIGKILL` — the service auto-restarted with a new Main PID**  
+   ![Systemd auto-restart](screenshots/04-service-auto-restart.png)
+
+5. **`journalctl` logs showing the service's HTTP requests**  
+   ![Journalctl logs](screenshots/05-journalctl-logs.png)
+
+## A problem I faced and how I solved it
+
+The first Ollama install failed with `This version requires zstd for extraction` because `zstd` was missing on the machine. Installing it with `sudo apt install -y zstd` and re-running the Ollama install script fixed it; I then verified `/health` reported `ollama_reachable: true` and `/ai/ask` returned a real answer from `llama3.2:1b`.
+
 ## Tests
 
 ```bash
